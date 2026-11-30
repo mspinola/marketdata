@@ -103,6 +103,51 @@ Sector ETF:
     yahoo: "XLP"
     inception: "1998-12-16"
     note: "Consumer Staples Select Sector SPDR. Defensive leg of XLP/QQQ (defensive vs growth). Class name kept generic so XLK/XLU can join it."
+  # The other eight original Select Sector SPDRs, added 2026-11-30. With XLP they are
+  # the nine-sector cross-section of a pre-registered ETF flow study in the private
+  # `npf` repo (docs/handoffs/2026-11-30-etf-sector-flow-prereg.md), which needs each
+  # sector's forward return on the `total` tier: yields differ several-fold across
+  # sectors, so a split-tier relative return carries a built-in sector bias.
+  #
+  # Nothing in THIS repo reads them, so a clean grep here is not evidence they are
+  # unused (the same trap as the Volatility Index block below). Exit condition: that
+  # spec closing as NULL or UNMEASURABLE with no follow-up. If so, delete these eight
+  # AND say so here in the same commit. XLP stays either way, it has its own consumer.
+  #
+  # XLF: check the 2016-09 XLRE spin-off distribution is in the adjustment before
+  # trusting its `total` tier. Unadjusted, it reads as a one-day loss of about 14%.
+  XLB:
+    yahoo: "XLB"
+    inception: "1998-12-16"
+    note: "Materials Select Sector SPDR."
+  XLE:
+    yahoo: "XLE"
+    inception: "1998-12-16"
+    note: "Energy Select Sector SPDR."
+  XLF:
+    yahoo: "XLF"
+    inception: "1998-12-16"
+    note: "Financial Select Sector SPDR. Real estate was carved out into XLRE in 2016-09."
+  XLI:
+    yahoo: "XLI"
+    inception: "1998-12-16"
+    note: "Industrial Select Sector SPDR."
+  XLK:
+    yahoo: "XLK"
+    inception: "1998-12-16"
+    note: "Technology Select Sector SPDR. Communication names moved to XLC in 2018-09."
+  XLU:
+    yahoo: "XLU"
+    inception: "1998-12-16"
+    note: "Utilities Select Sector SPDR."
+  XLV:
+    yahoo: "XLV"
+    inception: "1998-12-16"
+    note: "Health Care Select Sector SPDR."
+  XLY:
+    yahoo: "XLY"
+    inception: "1998-12-16"
+    note: "Consumer Discretionary Select Sector SPDR. Communication names moved to XLC in 2018-09."
 
 Equal Weight ETF:
   RSP:
