@@ -198,6 +198,10 @@ Managed Futures ETF:
     yahoo: "AHLT"
     inception: "2023-08-31"
     note: "American Beacon AHL Trend ETF, launched 2023-08-30. Two distributions so far (2023-12-21, 2025-12-22); total tier for any return comparison."
+  KMLM:
+    yahoo: "KMLM"
+    inception: "2020-12-02"
+    note: "KraneShares Mount Lucas Managed Futures Index Strategy ETF, launched 2020-12-01. Consumer: dbmf-tracker's trend page (returns against the SG CTA Index). Yahoo UNDERSTATES one distribution: 2022-12-28 is 2.481 here and 4.037692 on the fund's own page, so a total-tier return that starts before that date reads low (5 years to 2026-11-30: 4.55% a year against the fund's 5.52%). Windows from 1 month to 3 years match the fund exactly (measured 2026-12-09)."
   ORR:
     yahoo: "ORR"
     inception: "2025-01-15"
