@@ -206,6 +206,10 @@ Managed Futures ETF:
     yahoo: "ORR"
     inception: "2025-01-15"
     note: "Militia Long/Short Equity ETF, launched 2025-01-14. No distribution through 2026-11-10, so total equals split until one lands."
+  FFTY:
+    yahoo: "FFTY"
+    inception: "2015-04-09"
+    note: "CapForce IBD 50 ETF (the Innovator IBD 50 ETF until 2026), an equity index fund, not managed futures; listed here with ORR because the same fund-monitor repo tracks it (dbmf-tracker ffty, holdings from 2026-12-10). Seven distributions through 2025-12-31, all year-end but 2023-10-26; total tier for any return comparison. Yahoo's total-tier returns to 2026-11-30 match the fund's published market-price returns within 0.02 points for 1 month, 6 months, YTD and 1, 3, 5 and 10 years; 3 months reads 0.77 lower, not explained (measured 2026-12-10)."
   SDMF:
     yahoo: "SDMF"
     inception: "2026-02-19"
