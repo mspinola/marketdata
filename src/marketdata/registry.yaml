@@ -206,6 +206,10 @@ Managed Futures ETF:
     yahoo: "ORR"
     inception: "2025-01-15"
     note: "Militia Long/Short Equity ETF, launched 2025-01-14. No distribution through 2026-11-10, so total equals split until one lands."
+  CHIP:
+    yahoo: "CHIP"
+    inception: "2026-09-23"
+    note: "REX AI Chipmaking ETF, an equity index fund (VettaFi AI Chipmaking Index), not managed futures; listed with ORR and FFTY because dbmf-tracker collects its daily holdings (dbmf-tracker chip, from 2026-12-12). First bar 2026-09-23, the stated launch day. No distribution through 2026-12-11. Tiny: about 2.2M dollars of assets on 2026-12-10, so the price line can be thin."
   FFTY:
     yahoo: "FFTY"
     inception: "2015-04-09"
