@@ -218,6 +218,18 @@ Managed Futures ETF:
     yahoo: "CHAT"
     inception: "2023-05-18"
     note: "Roundhill Generative AI & Technology ETF, an active equity fund, not managed futures; listed with ORR, FFTY and CHIP because dbmf-tracker collects its daily holdings (dbmf-tracker roundhill, history from 2023-12-01 via Roundhill's dated files). First bar 2023-05-18, the launch day. One distribution through 2026-12-11 (1.681 on 2025-12-29), so use the total tier for return comparisons. About 1.39B dollars of assets on 2026-12-14."
+  LYTE:
+    yahoo: "LYTE"
+    inception: "2026-08-06"
+    note: "Roundhill Photonics & Optics ETF, an equity fund (optical networking for AI data centers: Coherent, Lumentum, Innolight, partly through swaps), not managed futures; listed with the other Roundhill funds because dbmf-tracker collects its daily holdings (dbmf-tracker roundhill, from its first file, 2026-08-05). Launched 2026-08-06; annual distributions. About 141M dollars on 2026-12-14."
+  HUMN:
+    yahoo: "HUMN"
+    inception: "2025-06-26"
+    note: "Roundhill Humanoid Robotics ETF, an equity fund (humanoid robot makers and suppliers, with private stakes such as Agility Robotics and a swap on Unitree), not managed futures; listed with the other Roundhill funds because dbmf-tracker collects its daily holdings (dbmf-tracker roundhill, books from 2025-06-23 before the 2025-06-26 launch). Annual distributions. About 85M dollars on 2026-12-14."
+  MARS:
+    yahoo: "MARS"
+    inception: "2026-03-05"
+    note: "Roundhill Space & Technology ETF, an equity fund (launch, satellites and space infrastructure, led by a private SpaceX stake), not managed futures; listed with the other Roundhill funds because dbmf-tracker collects its daily holdings (dbmf-tracker roundhill, from its first file, 2026-03-04). Launched 2026-03-05; annual distributions. About 37M dollars on 2026-12-14."
   CHIP:
     yahoo: "CHIP"
     inception: "2026-09-23"
