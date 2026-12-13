@@ -206,6 +206,10 @@ Managed Futures ETF:
     yahoo: "ORR"
     inception: "2025-01-15"
     note: "Militia Long/Short Equity ETF, launched 2025-01-14. No distribution through 2026-11-10, so total equals split until one lands."
+  CHAT:
+    yahoo: "CHAT"
+    inception: "2023-05-18"
+    note: "Roundhill Generative AI & Technology ETF, an active equity fund, not managed futures; listed with ORR, FFTY and CHIP because dbmf-tracker collects its daily holdings (dbmf-tracker roundhill, history from 2023-12-01 via Roundhill's dated files). First bar 2023-05-18, the launch day. One distribution through 2026-12-11 (1.681 on 2025-12-29), so use the total tier for return comparisons. About 1.39B dollars of assets on 2026-12-14."
   CHIP:
     yahoo: "CHIP"
     inception: "2026-09-23"
