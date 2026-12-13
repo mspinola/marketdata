@@ -206,6 +206,14 @@ Managed Futures ETF:
     yahoo: "ORR"
     inception: "2025-01-15"
     note: "Militia Long/Short Equity ETF, launched 2025-01-14. No distribution through 2026-11-10, so total equals split until one lands."
+  DRAM:
+    yahoo: "DRAM"
+    inception: "2026-04-02"
+    note: "Roundhill Memory ETF, an equity fund (memory and storage makers, about half through total-return swaps), not managed futures; listed with ORR, FFTY, CHIP and CHAT because dbmf-tracker collects its daily holdings (dbmf-tracker roundhill, from its first file, 2026-04-01). First bar 2026-04-02. No distribution through 2026-12-11. Grew from 0.3M dollars at launch to 23.9B by 2026-08-04; 12.5B on 2026-12-14."
+  MAGS:
+    yahoo: "MAGS"
+    inception: "2023-04-11"
+    note: "Roundhill Magnificent Seven ETF, the seven names equal-weighted, mostly through total-return swaps, not managed futures; listed with ORR, FFTY, CHIP and CHAT because dbmf-tracker collects its daily holdings (dbmf-tracker roundhill, history from 2023-12-01 via Roundhill's dated files). First bar 2023-04-11. Three year-end distributions through 2026-12-11 (0.146 in 2023, 0.440 in 2024, 0.976 in 2025), so use the total tier for return comparisons. About 4.2B dollars on 2026-12-14."
   CHAT:
     yahoo: "CHAT"
     inception: "2023-05-18"
