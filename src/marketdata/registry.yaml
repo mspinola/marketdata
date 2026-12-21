@@ -148,6 +148,25 @@ Sector ETF:
     yahoo: "XLY"
     inception: "1998-12-16"
     note: "Consumer Discretionary Select Sector SPDR. Communication names moved to XLC in 2018-09."
+  # The two later Select Sector SPDRs, added 2026-12-21, which complete the eleven
+  # S&P 500 sectors. cot-analyzer's Market Internals page reads all eleven on the
+  # `total` tier for its sector correlation card (components/market_internals.py,
+  # SECTOR_SYMBOLS): the average pairwise correlation of the sectors' daily returns.
+  # That card is now a second consumer of the eight above, so their exit condition
+  # no longer holds on its own: the npf flow spec did close UNMEASURABLE (2026-11-30),
+  # and they stay for the card. Delete the ten (XLP has its own consumer) only if the
+  # card goes, and say so here in the same commit.
+  #
+  # Both start late, so anything averaging across sectors must take each pair from
+  # the day both funds exist, not backfill.
+  XLRE:
+    yahoo: "XLRE"
+    inception: "2015-10-07"
+    note: "Real Estate Select Sector SPDR. Spun out of XLF in 2016-09."
+  XLC:
+    yahoo: "XLC"
+    inception: "2018-06-18"
+    note: "Communication Services Select Sector SPDR. Took names from XLK and XLY in 2018-09."
 
 Equal Weight ETF:
   RSP:
