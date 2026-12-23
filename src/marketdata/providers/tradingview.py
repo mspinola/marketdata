@@ -53,7 +53,8 @@ bar:
     so a slip on an existing bar is caught that night and a slip on the newly
     settled bar the next night. The build never rewrites a stored bar: a genuine
     vendor restatement surfaces as a refusal for a human to resolve, which is the
-    workspace's posture on restated history.
+    workspace's posture on restated history. The one exception is a small revision
+    to a `ratio` series, taken without asking: see RESTATE_TOLERANCE.
   * Shape and range. Timestamps strictly increasing, one per session; the registry
     `kind` fixes the range (percent 0-100, count a non-negative integer, ratio in
     (0, 10]).
@@ -125,6 +126,32 @@ COUNT_ZERO_BELOW = 0.5
 # bars (2026-06-18, 2026-07-02) with a real open and high and a zero low and
 # close. Those are vendor holes, not readings: a ratio bar with a non-positive
 # Close is dropped and named in the build's output, never stored as 0.
+
+
+# HOW LARGE A REVISION OF A SETTLED BAR IS TAKEN WITHOUT ASKING, per kind, relative
+# to the value held. A kind not listed refuses any change at all.
+#
+# Measured over every capture from 2026-09-16 to 2026-12-22: the two put/call ratios
+# had 13 revisions of a settled bar, all of them Fridays and nearly all in the next
+# Tuesday's pull, the largest 0.089%; the thirteen breadth series had none.
+# So on a ratio a small change is the vendor's routine weekly correction, and
+# refusing it froze both series for weeks with nobody having to know (total from
+# 2026-11-09, equity from 2026-11-20).
+#
+# Not unlimited, because a language model writes the raw files: a dropped or swapped
+# digit is usually a far larger move than the vendor's, and that still refuses. A slip
+# small enough to pass is put right by the next capture, since the newest file wins
+# and each session is in several of them.
+RESTATE_TOLERANCE = {"ratio": 0.01}
+
+
+def _unexplained(sym: Symbol, held: np.ndarray, now: np.ndarray, bad: np.ndarray,
+                 accept: bool) -> np.ndarray:
+    """Which of the changed bars (`bad`) must refuse: none when an operator named the
+    symbol, else those that moved by more than the kind's RESTATE_TOLERANCE."""
+    if accept:
+        return np.zeros_like(bad)
+    return bad & ~(np.abs(now - held) <= RESTATE_TOLERANCE.get(sym.kind, 0.0) * np.abs(held))
 
 
 class RawError(ValueError):
@@ -330,7 +357,8 @@ def merge_raw(sym: Symbol, files: Iterable[Path], *,
     `accept` takes the LATER file's close instead of refusing, which is what
     "accept the vendor's restatement" means at this stage: files are read oldest
     first, so the later one is the newer pull and therefore the vendor's current
-    statement. Only an operator naming the symbol turns this on; see `build`.
+    statement. Only an operator naming the symbol turns this on; see `build`. A
+    change within the kind's RESTATE_TOLERANCE is taken the same way without it.
 
     Changes are appended to `log` rather than printed, because a later guard can
     still refuse the symbol and write nothing: printing here announced an overwrite
@@ -353,11 +381,12 @@ def merge_raw(sym: Symbol, files: Iterable[Path], *,
             b = df.loc[common, "Close"].to_numpy()
             bad = ~np.isclose(a, b, rtol=0, atol=1e-9)
             if bad.any():
-                if not accept:
-                    d = common[bad][0].date()
+                refuse = _unexplained(sym, a, b, bad, accept)
+                if refuse.any():
+                    d = common[refuse][0].date()
                     raise RawError(
-                        f"{path.name}: session {d} closes at {b[bad][0]:g} here and "
-                        f"{a[bad][0]:g} in an earlier raw file for {sym.internal}. This "
+                        f"{path.name}: session {d} closes at {b[refuse][0]:g} here and "
+                        f"{a[refuse][0]:g} in an earlier raw file for {sym.internal}. This "
                         f"is the guard a vendor restatement trips FIRST, before the "
                         f"store comparison. Once you have checked it against the vendor "
                         f"and it is not a mis-transcription, --accept-restatement "
@@ -408,17 +437,19 @@ def build_symbol(sym: Symbol, expect, *, accept: bool = False) -> int:
             a = stored.loc[common, "Close"].to_numpy(dtype=float)
             b = merged.loc[common, "Close"].to_numpy(dtype=float)
             bad = ~np.isclose(a, b, rtol=0, atol=1e-9)
-            if bad.any() and not accept:
-                d = common[bad][0].date()
+            refuse = _unexplained(sym, a, b, bad, accept)
+            if refuse.any():
+                d = common[refuse][0].date()
                 raise RawError(
-                    f"{sym.internal}: session {d} closes at {b[bad][0]:g} in the raw "
-                    f"files and {a[bad][0]:g} in the store. The store is never rewritten "
+                    f"{sym.internal}: session {d} closes at {b[refuse][0]:g} in the raw "
+                    f"files and {a[refuse][0]:g} in the store. The store is never rewritten "
                     f"by a build; a vendor restatement or a transcription slip has to be "
                     f"resolved by hand. Once you have decided it is the vendor, "
                     f"--accept-restatement {sym.internal} takes the raw value.")
         new = merged.loc[merged.index.difference(stored.index)]
         out = pd.concat([stored[list(OHLC)], new]).sort_index()
-        if accept and len(common) and bad.any():
+        if len(common) and bad.any():
+            # Every changed bar here was accepted or within tolerance; the rest raised.
             # Rewriting stored history, which nothing else in this producer does.
             # Loud by the bar, because a silent overwrite is the failure mode the
             # refusal exists to prevent.
@@ -550,7 +581,8 @@ def build(symbols: Optional[Iterable[str]] = None, *, expect_session=None,
     catches two different things that look identical in the file: the vendor
     restating a close, and the routine's model mis-transcribing one. Only a person
     who has compared the two can tell them apart, so the refusal stays the default
-    and accepting is a named, one-off act.
+    and accepting is a named, one-off act. A `ratio` series' routine small revisions
+    never get this far (RESTATE_TOLERANCE).
     """
     targets = _targets(symbols)
     if not targets:
