@@ -734,3 +734,63 @@ def test_the_registry_refuses_a_malformed_provisional_entry(tmp_path):
         path.write_text(bad)
         with pytest.raises(ValueError, match=why):
             registry.load_registry(path)
+
+
+# ── a ratio's small revisions are taken without asking ──────────────────────
+#
+# TradingView corrects Friday's put/call close in the next Tuesday's pull, by at most
+# 0.089% as measured to 2026-12-22. Refusing those froze both ratios for weeks.
+
+RATIO = "CBOE_PCCE"
+
+
+def _ratio_capture(raw, name, friday, *, stop=None):
+    """A put/call pull; `friday` is the close of its second bar (2026-12-11)."""
+    days = ["2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16"][:stop]
+    closes = [0.70, friday, 0.65, 0.66, 0.67]
+    bars = [{"t": int(pd.Timestamp(f"{d} 09:30", tz=ET).timestamp()), "v": None,
+             "o": c, "h": c + 0.1, "l": c - 0.1, "c": c} for d, c in zip(days, closes)]
+    write(raw, name, payload(symbol=REGISTRY[RATIO].tradingview, bars=bars), sym=RATIO)
+
+
+def _build_ratio(day):
+    return update.main(["--build-tradingview", "--symbols", RATIO, "--expect-session", day])
+
+
+def _friday():
+    return float(store.read_bars(RATIO, "series", "tradingview")["Close"].loc["2026-12-11"])
+
+
+def test_a_small_ratio_revision_is_taken_and_printed(raw, capsys):
+    _ratio_capture(raw, "2026-12-14.json", 0.767068, stop=3)
+    assert _build_ratio("2026-12-14") == 0
+    assert _friday() == 0.767068
+    _ratio_capture(raw, "2026-12-15.json", 0.766607, stop=4)      # the real one
+    assert _build_ratio("2026-12-15") == 0
+    assert _friday() == 0.766607
+    assert "ACCEPTED CBOE_PCCE 2026-12-11: store 0.767068 -> 0.766607" in capsys.readouterr().out
+    # and the vendor going back again, as it did for 2026-11-20
+    _ratio_capture(raw, "2026-12-16.json", 0.767068)
+    assert _build_ratio("2026-12-16") == 0
+    assert _friday() == 0.767068
+
+
+def test_a_large_ratio_change_still_refuses_until_named(raw, capsys):
+    _ratio_capture(raw, "2026-12-14.json", 0.767068, stop=3)
+    assert _build_ratio("2026-12-14") == 0
+    _ratio_capture(raw, "2026-12-15.json", 0.776068, stop=4)      # two digits swapped: 1.2%
+    assert _build_ratio("2026-12-15") == 1
+    assert _friday() == 0.767068
+    assert "--accept-restatement CBOE_PCCE" in capsys.readouterr().out
+
+
+def test_no_other_kind_has_a_tolerance(raw):
+    """A breadth reading has never been revised once settled, so any change refuses."""
+    assert set(tprov.RESTATE_TOLERANCE) == {"ratio"}
+    assert update.main(["--build-tradingview", "--symbols", SYM,
+                        "--expect-session", "2026-09-16"]) == 0
+    was = float(stored()["Close"].loc[RESTATED_DAY])
+    _restate(raw, was * 1.0001)
+    assert update.main(["--build-tradingview", "--symbols", SYM,
+                        "--expect-session", "2026-09-16"]) == 1
+    assert float(stored()["Close"].loc[RESTATED_DAY]) == was
