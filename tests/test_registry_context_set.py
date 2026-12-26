@@ -45,3 +45,11 @@ def test_the_bond_volatility_index_is_registered_for_the_internals_page():
     assert s.yahoo == "^MOVE" and s.domain == "equities"
     assert registry.resolve_source(s, "yfinance") == "yfinance"
     assert s.asset_class == registry.REGISTRY["VIX"].asset_class
+
+
+def test_the_sp500_cash_index_is_registered_for_the_sentiment_page():
+    """SPX (^GSPC), in index points: what cot-analyzer scores the Meisler poll's "next 100
+    points" against. Equities domain from Yahoo, so the 17:30 task fetches it unscoped."""
+    s = registry.REGISTRY["SPX"]
+    assert s.yahoo == "^GSPC" and s.domain == "equities"
+    assert registry.resolve_source(s, "yfinance") == "yfinance"
