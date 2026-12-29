@@ -249,6 +249,10 @@ Managed Futures ETF:
     yahoo: "MARS"
     inception: "2026-03-05"
     note: "Roundhill Space & Technology ETF, an equity fund (launch, satellites and space infrastructure, led by a private SpaceX stake), not managed futures; listed with the other Roundhill funds because dbmf-tracker collects its daily holdings (dbmf-tracker roundhill, from its first file, 2026-03-04). Launched 2026-03-05; annual distributions. About 37M dollars on 2026-12-14."
+  MEME:
+    yahoo: "MEME"
+    inception: "2025-10-08"
+    note: "Roundhill MEME ETF, an active equity fund (about twenty retail-crowded stocks, roughly equal-weighted), not managed futures; listed with the other Roundhill funds because dbmf-tracker collects its daily holdings (dbmf-tracker roundhill, from its first file, 2025-10-07). Listed 2025-10-08. The ticker was used before, by Roundhill's first MEME ETF (2021, liquidated December 2023); Yahoo's history for the symbol is the present fund only. No distribution through 2026-12-29. About 8.3M dollars on 2026-12-28, down from a 40.9M peak."
   CHIP:
     yahoo: "CHIP"
     inception: "2026-09-23"
