@@ -197,6 +197,14 @@ Crypto ETF:
     inception: "2024-01-11"
     note: "iShares Bitcoin Trust. Asset row on cot-analyzer's market internals page. Spot bitcoin, not the CME future; nothing prices BTC's COT off it."
 
+# Named apart from `Currencies`, which is a FUTURES class: a fund under that one would be
+# fetched as a Norgate continuous contract (the reason Crypto ETF is apart from Crypto).
+Currency ETF:
+  UUP:
+    yahoo: "UUP"
+    inception: "2007-03-01"
+    note: "Invesco DB US Dollar Index Bullish Fund. The dollar chart on cot-analyzer's year page. Holds DX futures and earns interest on its cash, so it is NOT a proxy for DX. Pays once a year, in December; Yahoo had not recorded the 2026-12-21 payout (0.71324 a share, per Invesco) as of 2026-12-30, so check the total tier. Nothing prices DX's COT off it."
+
 # The managed-futures funds the fund-monitor pages track (dbmf-tracker: dbmf., ahlt.,
 # orr.bluemagicai.com). Registered for their daily price line against the S&P, which
 # must be read on the `total` tier: AHLT and DBMF distribute (DBMF 19 times through
